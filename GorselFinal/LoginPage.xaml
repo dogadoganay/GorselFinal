@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselFinal.LoginPage"
+             Title="Giriş Yap"
+             BackgroundColor="#F5F5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <!-- Logo/Başlık -->
+            <Label Text="Oturum Aç" 
+                   FontSize="40" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="#512BD4"
+                   Margin="0,20,0,40"/>
+
+            <!-- Email -->
+            <Frame Padding="0" CornerRadius="10" HasShadow="False" BorderColor="LightGray">
+                <Entry x:Name="EmailEntry" 
+                       Placeholder="Email" 
+                       Keyboard="Email"
+                       Margin="15,0"/>
+            </Frame>
+
+            <!-- Şifre -->
+            <Frame Padding="0" CornerRadius="10" HasShadow="False" BorderColor="LightGray">
+                <Entry x:Name="PasswordEntry" 
+                       Placeholder="Şifre" 
+                       IsPassword="True"
+                       Margin="15,0"/>
+            </Frame>
+
+            <!-- Giriş Butonu -->
+            <Button Text="Giriş Yap" 
+                    Clicked="OnLoginClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    CornerRadius="10"
+                    HeightRequest="50"
+                    Margin="0,10"/>
+
+            <!-- Loading Indicator (gizli) -->
+            <ActivityIndicator x:Name="LoadingIndicator" 
+                             IsRunning="False" 
+                             IsVisible="False"
+                             Color="#512BD4"/>
+
+            <!-- Kayıt Ol Linki -->
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,20">
+                <Label Text="Hesabın yok mu?" TextColor="Gray"/>
+                <Label Text="Kayıt Ol" 
+                       TextColor="#512BD4" 
+                       FontAttributes="Bold"
+                       TextDecorations="Underline">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnRegisterClicked"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

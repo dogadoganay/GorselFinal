@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselFinal.HaberlerPage"
+             Title="Haberler">
+    <!-- haberler kategorileri butonları ve haber listesi-->
+    <Grid RowDefinitions="Auto, *">
+        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="10">
+            <HorizontalStackLayout Spacing="10">
+                <Button Text="Manşet" Clicked="KategoriDegistir" CommandParameter="manset" BackgroundColor="#512BD4" TextColor="White" />
+                <Button Text="Son Dakika" Clicked="KategoriDegistir" CommandParameter="sondakika" />
+                <Button Text="Gündem" Clicked="KategoriDegistir" CommandParameter="gundem" />
+                <Button Text="Ekonomi" Clicked="KategoriDegistir" CommandParameter="ekonomi" />
+                <Button Text="Spor" Clicked="KategoriDegistir" CommandParameter="spor" />
+                <Button Text="Teknoloji" Clicked="KategoriDegistir" CommandParameter="bilim_teknoloji" />
+            </HorizontalStackLayout>
+        </ScrollView>
+        <!-- yenileme özelliği eklenmiş haber listesi -->
+        <RefreshView Grid.Row="1" x:Name="HaberRefresh" RefreshColor="#512BD4" Refreshing="OnRefresh">
+            <CollectionView x:Name="HaberlerCollectionView" SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Margin="10,5" Padding="0" CornerRadius="10" HasShadow="True">
+                            <Frame.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnHaberTapped" CommandParameter="{Binding .}" />
+                            </Frame.GestureRecognizers>
+                            <Grid ColumnDefinitions="120, *" HeightRequest="100">
+                                <Image Source="{Binding thumbnail}" Aspect="AspectFill" Grid.Column="0" />
+                                <VerticalStackLayout Grid.Column="1" Padding="10" VerticalOptions="Center">
+                                    <Label Text="{Binding title}" MaxLines="2" FontAttributes="Bold" FontSize="14" />
+                                    <Label Text="{Binding pubDate}" FontSize="11" TextColor="Gray" Margin="0,5,0,0" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        <!-- yükleniyor... -->
+        <ActivityIndicator x:Name="YukleniyorSimgesi" Grid.Row="1" IsRunning="False" IsVisible="False"
+                           Color="#512BD4" HorizontalOptions="Center" VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

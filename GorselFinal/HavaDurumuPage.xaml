@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselFinal.HavaDurumuPage"
+             Title="Hava Durumu">
+
+    <Grid RowDefinitions="Auto, *">
+        <HorizontalStackLayout Padding="10" Spacing="10" BackgroundColor="#512BD4">
+            <Entry x:Name="SehirGiris" 
+                   Placeholder="Şehir adı yazın..." 
+                   WidthRequest="250" 
+                   TextColor="White" 
+                   PlaceholderColor="LightGray"/>
+            <Button Text="Ekle" 
+                    Clicked="OnEkleClicked" 
+                    BackgroundColor="White" 
+                    TextColor="#512BD4" 
+                    FontAttributes="Bold"/>
+        </HorizontalStackLayout>
+        
+        <!-- şehir listesi -->
+        <CollectionView Grid.Row="1" x:Name="SehirListesi">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout Spacing="5" Margin="0,0,0,25">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Text="{Binding Name}" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold" 
+                                   TextTransform="Uppercase"
+                                   VerticalOptions="Center"/>
+                             <!-- şehir hava durumu bilgisi sil -->
+                            <Button Grid.Column="1" 
+                                    Text="Sil" 
+                                    Clicked="OnSilClicked" 
+                                    CommandParameter="{Binding .}" 
+                                    BackgroundColor="Red" 
+                                    TextColor="White" 
+                                    HeightRequest="35" 
+                                    WidthRequest="60"/>
+                        </Grid>
+
+                        <Frame Padding="0" HasShadow="True" CornerRadius="10" BackgroundColor="#2e2e2e" IsClippedToBounds="True">
+                            <Image Source="{Binding Source}" 
+                                    HeightRequest="180" 
+                                    WidthRequest="400"
+                                    Aspect="AspectFit" 
+                                    HorizontalOptions="Center" />
+                        </Frame>
+
+                        <BoxView HeightRequest="1" Color="LightGray" Margin="0,10,0,0"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

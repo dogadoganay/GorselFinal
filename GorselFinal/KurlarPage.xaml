@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselFinal.KurlarPage"
+             Title="Güncel Kurlar">
+
+    <Grid RowDefinitions="Auto, *">
+        <Grid Grid.Row="0" ColumnDefinitions="*, 80, 80, 60, 30" Padding="25,10,25,0">
+            <Label Grid.Column="0" Text="Tür" FontSize="12" FontAttributes="Bold" TextColor="Gray"/>
+            <Label Grid.Column="1" Text="Alış" FontSize="12" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="End"/>
+            <Label Grid.Column="2" Text="Satış" FontSize="12" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="End"/>
+            <Label Grid.Column="3" Text="Fark" FontSize="12" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="End"/>
+            <Label Grid.Column="4" Text="Yön" FontSize="12" FontAttributes="Bold" TextColor="Gray" HorizontalOptions="Center"/>
+        </Grid>
+        <!-- kurlar listesi -->
+        <CollectionView Grid.Row="1" x:Name="KurlarCollectionView">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,2" Padding="10" CornerRadius="5" HasShadow="False" BorderColor="#EEE">
+                        <Grid ColumnDefinitions="*, 80, 80, 60, 30">
+                            <Label Grid.Column="0" Text="{Binding Isim}" FontAttributes="Bold" VerticalOptions="Center" FontSize="14" TextColor="#512BD4"/>
+                            <Label Grid.Column="1" Text="{Binding Alis}" HorizontalOptions="End" VerticalOptions="Center" TextColor="#444"/>
+                            <Label Grid.Column="2" Text="{Binding Satis}" HorizontalOptions="End" VerticalOptions="Center" TextColor="#444"/>
+                            <Label Grid.Column="3" Text="{Binding Degisim}" HorizontalOptions="End" VerticalOptions="Center" FontSize="12" TextColor="{Binding YonRenk}"/>
+                            <Label Grid.Column="4" Text="{Binding Yon}" TextColor="{Binding YonRenk}" HorizontalOptions="Center" VerticalOptions="Center" FontAttributes="Bold"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <!-- yükleniyor... -->
+        <ActivityIndicator x:Name="YukleniyorSimgesi"
+                           IsRunning="False"
+                           IsVisible="False"
+                           Color="#512BD4"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           HeightRequest="50"
+                           WidthRequest="50" />
+    </Grid>
+</ContentPage>

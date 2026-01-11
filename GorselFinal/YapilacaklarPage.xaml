@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselFinal.YapilacaklarPage"
+             Title="Yapılacaklar">
+
+    <Grid RowDefinitions="Auto,*" Padding="15">
+
+        <!-- Üst Kısım: Başlık ve Yeni Görev Butonu -->
+        <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,15">
+            <Label Text="Görevlerim" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   VerticalOptions="Center"
+                   TextColor="#512BD4"/>
+
+            <Button Grid.Column="1" 
+                    Text="+ Yeni" 
+                    Clicked="OnYeniGorevClicked"
+                    BackgroundColor="#512BD4"
+                    TextColor="White"
+                    CornerRadius="20"
+                    Padding="20,10"/>
+        </Grid>
+
+        <!-- Görevler Listesi -->
+        <RefreshView Grid.Row="1" 
+                     x:Name="RefreshView"
+                     RefreshColor="#512BD4"
+                     IsRefreshing="{Binding IsRefreshing}"
+                     Command="{Binding RefreshCommand}">
+
+            <CollectionView x:Name="GorevlerCollectionView" 
+                          SelectionMode="None">
+
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout VerticalOptions="Center" 
+                                       HorizontalOptions="Center"
+                                       Spacing="10">
+                        <Label Text="📝" 
+                               FontSize="60" 
+                               HorizontalOptions="Center"/>
+                        <Label Text="Henüz görev eklenmedi" 
+                               FontSize="18" 
+                               TextColor="Gray"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Yeni görev eklemek için yukarıdaki '+' butonuna tıklayın" 
+                               FontSize="14" 
+                               TextColor="LightGray"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <SwipeView>
+                            <!-- Sağa kaydırınca Sil -->
+                            <SwipeView.LeftItems>
+                                <SwipeItems>
+                                    <SwipeItem Text="Sil"
+                                             BackgroundColor="#FF3B30"
+                                             Command="{Binding Source={x:Reference GorevlerCollectionView}, Path=BindingContext.SilCommand}"
+                                             CommandParameter="{Binding .}"/>
+                                </SwipeItems>
+                            </SwipeView.LeftItems>
+
+                            <!-- Görev Kartı -->
+                            <Frame Margin="5,5,5,10" 
+                                   Padding="15" 
+                                   CornerRadius="15" 
+                                   HasShadow="True"
+                                   BorderColor="Transparent">
+
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer 
+                                        Command="{Binding Source={x:Reference GorevlerCollectionView}, Path=BindingContext.DuzenleCommand}"
+                                        CommandParameter="{Binding .}"/>
+                                </Frame.GestureRecognizers>
+
+                                <Grid RowDefinitions="Auto,Auto,Auto,Auto" 
+                                      ColumnDefinitions="Auto,*,Auto">
+
+                                    <!-- Checkbox -->
+                                    <CheckBox Grid.RowSpan="4" 
+                                            IsChecked="{Binding Tamamlandi}"
+                                            Color="#512BD4"
+                                            VerticalOptions="Center"
+                                            CheckedChanged="OnCheckBoxChanged"/>
+
+                                    <!-- Başlık -->
+                                    <Label Grid.Column="1" 
+                                           Text="{Binding Baslik}"
+                                           FontSize="18"
+                                           FontAttributes="Bold"
+                                           TextColor="{Binding Tamamlandi, Converter={StaticResource TamamlandiRenkConverter}}"
+                                           TextDecorations="{Binding Tamamlandi, Converter={StaticResource TamamlandiDekorasyonConverter}}"
+                                           VerticalOptions="Center"/>
+
+                                    <!-- Detay -->
+                                    <Label Grid.Row="1" Grid.Column="1"
+                                           Text="{Binding Detay}"
+                                           FontSize="14"
+                                           TextColor="Gray"
+                                           MaxLines="2"
+                                           LineBreakMode="TailTruncation"
+                                           Margin="0,5,0,0"/>
+
+                                    <!-- Tarih ve Saat -->
+                                    <HorizontalStackLayout Grid.Row="2" Grid.Column="1" 
+                                                         Spacing="15"
+                                                         Margin="0,8,0,0">
+                                        <Label Text="{Binding Tarih, StringFormat='📅 {0:dd.MM.yyyy}'}"
+                                               FontSize="12"
+                                               TextColor="DarkGray"/>
+                                        <Label Text="{Binding Saat, StringFormat='🕐 {0:hh\\:mm}'}"
+                                               FontSize="12"
+                                               TextColor="DarkGray"/>
+                                    </HorizontalStackLayout>
+
+                                    <!-- Düzenle Butonu -->
+                                    <ImageButton Grid.RowSpan="4" Grid.Column="2"
+                                               Source="edit.png"
+                                               WidthRequest="25"
+                                               HeightRequest="25"
+                                               VerticalOptions="Center"
+                                               Clicked="OnDuzenleClicked"
+                                               CommandParameter="{Binding .}"/>
+                                </Grid>
+                            </Frame>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1"
+                         x:Name="LoadingIndicator"
+                         IsRunning="False"
+                         IsVisible="False"
+                         Color="#512BD4"
+                         VerticalOptions="Center"
+                         HorizontalOptions="Center"/>
+    </Grid>
+
+</ContentPage>

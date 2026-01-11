@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GorselFinal.MainPage"
+             Title="Giriş">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+
+            <Label Text="ÖDEV-3" 
+                   FontSize="32" 
+                   HorizontalOptions="Center" 
+                   FontAttributes="Bold" />
+
+            <Border StrokeShape="RoundRectangle 100" 
+                    WidthRequest="200" 
+                    HeightRequest="200" 
+                    HorizontalOptions="Center">
+                <Image Source="doga.jpg" Aspect="AspectFill" />
+            </Border>
+            <!-- Kişisel bilgilerim... -->
+            <Label Text="Doğa DOĞANAY" 
+                   FontSize="24" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="23010310028" 
+                   FontSize="18" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="Bartın Üniversitesi" 
+                   FontSize="16" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="Bilgisayar Mühendisliği Bölümü" 
+                   FontSize="16" 
+                   HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
